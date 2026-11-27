@@ -34,6 +34,10 @@
         "args": []
       },
       {
+        "functionName": "fortress::start",
+        "args": []
+      },
+      {
         "functionName": "i2cInit",
         "args": []
       },
@@ -52,6 +56,7 @@
       "flags": [
         "-mcpu=cortex-m4",
         "-DSTM32G431xx",
+        "-DFORTRESS_TELEMETRY",
         "-D_FIR_GIT_REV=\"GIT_NIY\"",
         "-T",
         "./cyberbear_G431xB_UC.ld",
@@ -82,8 +87,10 @@
   ],
   "mainFunction": true,
   "delimeter": ";",
-  "defaultIncludeFiles": ["blg-mb-1-a7_hal.hpp", "lib/pins.c", "i2c.c",  "usb/core.c", "lib/helpers.c", "Pins.hpp", "load.c"],
+  "defaultIncludeFiles": ["blg-mb-1-a7_hal.hpp", "lib/pins.c", "i2c.c",  "usb/core.c", "lib/helpers.c", "Pins.hpp", "load.c", "FortressTelemetry.hpp"],
   "defaultBuildFiles": [
+    "FortressTelemetry.hpp",
+    "bt.c",
     "accel.c",
     "load.c",
     "leds.c",

@@ -12,7 +12,7 @@ readSerial_
 }
 
 uint16_t serialStrData[17];
-uint8_t serialStrData8[16];
+uint8_t serialStrData8[17];
 
 uint16_t *
 utfSerial

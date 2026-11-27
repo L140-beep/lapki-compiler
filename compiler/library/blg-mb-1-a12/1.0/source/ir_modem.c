@@ -165,6 +165,9 @@ extern "C" {
             period = 32;
         int level = symbol != 1 && (ir_tx.frame_sample & (period - 1)) < period / 2;
         if (++ir_tx.frame_sample == 10 * IR_BIT_SAMPLES) {
+#ifdef FORTRESS_TELEMETRY
+            fortress::record('T', ir_tx.byte);
+#endif
             ir_tx.active = 0;
             ir_tx.gap = IR_BIT_SAMPLES;
             if (ir_update_timer) ir_update_timer();
@@ -226,6 +229,9 @@ extern "C" {
             period = 32;
         int level = symbol != 1 && ir_tx.frame_sample % period < period / 2;
         if (++ir_tx.frame_sample == 10 * IR_BIT_SAMPLES) {
+#ifdef FORTRESS_TELEMETRY
+            fortress::record('T', ir_tx.byte);
+#endif
             ir_tx.active = 0;
             ir_tx.gap = IR_BIT_SAMPLES;
             if (ir_update_timer) ir_update_timer();
@@ -277,6 +283,9 @@ extern "C" {
             }
             ir_rx.byte = (ir_rx.byte << 1) | (zero <= one ? 1 : 0);
             if (++ir_rx.bit_count == 8) {
+#ifdef FORTRESS_TELEMETRY
+                fortress::record('R', ir_rx.byte);
+#endif
                 unsigned next = (ir_rx.head + 1) % IR_QUEUE_SIZE;
                 if (next != ir_rx.tail) {
                     ir_rx.queue[ir_rx.head] = ir_rx.byte;

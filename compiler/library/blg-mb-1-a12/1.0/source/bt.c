@@ -232,7 +232,9 @@ uint32_t
 initBT
 ( void )
 {
-  uint32_t code = ANSWER_NONE;
+  static bool initialized = false;
+  if (initialized) return ANSWER_OK;
+  initialized = true;
   setSleep(OFF);
   delay(30);
   initUART();

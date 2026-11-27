@@ -193,6 +193,9 @@ extern "C" {
 
         acoustic_rx.fn = preamble_detect;
         acoustic_rx.have_byte = 1;
+#ifdef FORTRESS_TELEMETRY
+        fortress::record('A', acoustic_rx.bit_acc & 0xff);
+#endif
     }
 
     int acoustic_rx_is_available() {
